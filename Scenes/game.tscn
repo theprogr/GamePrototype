@@ -1,0 +1,62 @@
+[gd_scene load_steps=8 format=3 uid="uid://cpyx0au51x8in"]
+
+[ext_resource type="Script" uid="uid://0uwxpkq6dyoq" path="res://Scripts/game.gd" id="1_3dryh"]
+[ext_resource type="PackedScene" uid="uid://cage1nek7v4wk" path="res://Scenes/player.tscn" id="1_ebmjs"]
+[ext_resource type="Texture2D" uid="uid://bkfm5job3qmyc" path="res://DarkForest1.2/main_background.png" id="2_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://bk34ox2bcmvo8" path="res://Scenes/skeleton.tscn" id="3_wrm1d"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ebmjs"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wrm1d"]
+bg_color = Color(0.83033526, 0.83033514, 0.830335, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3dryh"]
+bg_color = Color(0.36644232, 0.68491286, 0.4011857, 1)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_3dryh")
+
+[node name="Player" parent="." instance=ExtResource("1_ebmjs")]
+z_index = 10
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(146, 162)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("WorldBoundaryShape2D_ebmjs")
+
+[node name="Parallax2D" type="Parallax2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D"]
+position = Vector2(8, 23)
+texture = ExtResource("2_qxrlw")
+
+[node name="Skeleton" parent="." instance=ExtResource("3_wrm1d")]
+position = Vector2(-357, -2)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -285.0
+offset_bottom = 60.0
+grow_horizontal = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_wrm1d")
+theme_override_styles/fill = SubResource("StyleBoxFlat_3dryh")
+value = 100.0
+show_percentage = false
+
+[node name="Buff" type="Button" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -48.0
+offset_right = 48.0
+offset_bottom = 31.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 64
+text = "Speed + 5%"
+
+[connection signal="pressed" from="CanvasLayer/Buff" to="." method="_on_buff_pressed"]
